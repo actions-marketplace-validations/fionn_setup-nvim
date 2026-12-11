@@ -7,36 +7,22 @@ permissions:
 
 jobs:
 
-  test-x86:
+  test:
 
-    name: Test on x86
-    runs-on: ubuntu-26.04
+    strategy:
+      matrix:
+        os:
+          - arch: x86
+            runner: ubuntu-26.04
+          - arch: ARM
+            runner: ubuntu-26.04-arm
+        version:
+          - v0.12.6
+          - v0.12.7
+          - v0.13.0
 
-    steps:
-
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Install Neovim
-        uses: $/
-        with:
-          version: v0.12.6
-
-      - name: Get nvim location
-        run: which nvim
-
-      - name: Get nvim version
-        run: nvim --version
-
-      - name: Get runtime directory
-        run: echo "$VIMRUNTIME"
-
-  test-arm:
-
-    name: Test on ARM
-    runs-on: ubuntu-26.04-arm
+    name: Test ${{ matrix.version }} on ${{ matrix.os.arch }}
+    runs-on: ${{ matrix.os.runner }}
 
     steps:
 
@@ -48,7 +34,7 @@ jobs:
       - name: Install Neovim
         uses: $/
         with:
-          version: v0.12.6
+          version: ${{ matrix.version }}
 
       - name: Get nvim location
         run: which nvim

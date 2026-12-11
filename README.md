@@ -10,7 +10,7 @@ This might be useful if you use the [Neovim Lua "standard library"](https://neov
 - name: Install Neovim
   uses: fionn/setup-nvim@master  # pin to desired version
   with:
-    version: v0.12.6
+    version: v0.13.0
 ```
 
 This will add Neovim at the specified version to the path and set `VIMRUNTIME`. Neovim is downloaded from its published releases and hashes are checked before installation.
